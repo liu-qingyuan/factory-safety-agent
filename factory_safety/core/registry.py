@@ -6,7 +6,7 @@ Implementation contract (other modules MUST provide exactly these names/signatur
     factory_safety.ingest.sensors      SimulatedSensorSource(seed: int | None = None)                     -> SensorSource
     factory_safety.perception.yolo_detector
                                        UltralyticsDetector(weights: str, device: str, conf: float)        -> Detector
-    factory_safety.perception.tracker  SupervisionByteTrack()                                             -> Tracker
+    factory_safety.perception.tracker  SupervisionByteTrack(frame_rate=25)                                           -> Tracker
     factory_safety.perception.face     InsightFaceRecognizer(db_dir: str, threshold: float,
                                                              model_name: str = "buffalo_s")               -> FaceRecognizer
     factory_safety.rules.safety_rules  SafetyRuleEngine(danger_zone: list[tuple[int, int]],
@@ -63,10 +63,10 @@ def build_detector(cfg: Settings) -> Detector:
     )
 
 
-def build_tracker(cfg: Settings) -> Tracker:
+def build_tracker(cfg: Settings, frame_rate: float = 25) -> Tracker:
     from factory_safety.perception.tracker import SupervisionByteTrack
 
-    return SupervisionByteTrack()
+    return SupervisionByteTrack(frame_rate=frame_rate)
 
 
 def build_face_recognizer(cfg: Settings) -> FaceRecognizer:
