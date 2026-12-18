@@ -92,7 +92,7 @@ Gradio 的视频播放器需要 H.264；系统里有 `ffmpeg` 时会自动转码
 - **EventStore 是视觉侧和大模型侧之间唯一的通道**：流水线只写事件，Agent / API / UI 只读事件（VLM 复核回写复核结论）。两边可以独立运行和测试。
 - **时间约定**：所有 `datetime` 都是 naive 本地时间，"今天""迟到"等判定依赖这一点。
 - **视觉复核按开关启用**：`VLM_ENABLED=true` 时每条安全报警的截图同步交给视觉大模型，结论为 `confirmed` / `rejected` 加一句描述；环境报警没有截图，记为 `skipped`。
-- **检测器回退**：PPE 权重不存在时用 COCO `yolo11n.pt`，只能检出 `Person`，因此只会产生 `zone_intrusion` 报警；`no_helmet` / `no_vest` 需要训练好的 PPE 权重。运行摘要里的 `detector_fallback` 字段会标明。
+- **检测器回退**：PPE 权重不存在时用 COCO `yolo11n.pt`，只能检出 `Person`，因此只会产生 `zone_intrusion` 报警；`no_helmet` / `no_vest` 需要训练好的 PPE 权重。运行摘要里的 `detector_fallback` 字段会标明。随仓库脚本在 CPU 上训练 1.3 小时得到的 PPE 权重 val mAP50 为 0.72（no_helmet 0.60），示例视频上四类报警都能产生，误报由 VLM 复核拒绝。
 - **跟踪器**：supervision 0.34 已移除 ByteTrack，改用 ultralytics 自带的 `BYTETracker`（依赖 `lap`）。
 
 ## API
