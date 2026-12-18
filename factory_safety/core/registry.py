@@ -16,6 +16,7 @@ Implementation contract (other modules MUST provide exactly these names/signatur
                                        FakeLLMClient(script: list[dict])  (tests only; not built here)    -> LLMClient
     factory_safety.llm.vlm_reviewer    LlmVlmReviewer(client: LLMClient)                                  -> VlmReviewer
                                        NoopReviewer()  (review() returns (ReviewStatus.SKIPPED, ...))     -> VlmReviewer
+    factory_safety.llm.agent           SafetyAgent(client, store, retriever)                              -> .ask(question, history)
     factory_safety.llm.rag             BM25RuleRetriever(path: str = "knowledge/safety_rules.md")         -> RuleRetriever
 
 All constructor arguments are positional-or-keyword with the names above.
@@ -39,6 +40,7 @@ if TYPE_CHECKING:
         VideoSource,
         VlmReviewer,
     )
+    from factory_safety.llm.agent import SafetyAgent
 
 
 def build_video_source(cfg: Settings, source: str | None = None) -> VideoSource:
@@ -121,7 +123,19 @@ def build_retriever(cfg: Settings) -> RuleRetriever:
     return BM25RuleRetriever()
 
 
+def build_agent(cfg: Settings, store: EventStore | None = None) -> SafetyAgent:
+    """SafetyAgent over the text LLM; store defaults to build_store(cfg)."""
+    from factory_safety.llm.agent import SafetyAgent
+
+    return SafetyAgent(
+        client=build_llm_client(cfg),
+        store=store if store is not None else build_store(cfg),
+        retriever=build_retriever(cfg),
+    )
+
+
 __all__ = [
+    "build_agent",
     "build_detector",
     "build_face_recognizer",
     "build_llm_client",

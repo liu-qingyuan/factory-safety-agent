@@ -61,10 +61,6 @@ class AttendanceService:
         seen.add(employee_id)
         return record
 
-    def list_late(self, day: date) -> list[AttendanceRecord]:
-        """Late first check-ins for ``day``, ordered by time."""
-        return sorted((r for r in self.store.query_attendance(day) if r.is_late), key=lambda r: r.ts)
-
     def _day_cache(self, day: date) -> set[str]:
         seen = self._checked_in.get(day)
         if seen is None:

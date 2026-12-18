@@ -92,12 +92,9 @@ def test_query_alerts_range_type_order(store):
     assert [a.type for a in z] == [AlertType.ZONE_INTRUSION]
 
 
-def test_count_and_list_alerts(store):
+def test_list_alerts(store):
     for t in range(5):
         store.add_alert(alert(t, type=AlertType.NO_VEST if t % 2 else AlertType.NO_HELMET))
-    end = T0 + timedelta(seconds=4)
-    assert store.count_alerts(T0, end) == 4
-    assert store.count_alerts(T0, end, type=AlertType.NO_VEST) == 2
     newest = store.list_alerts(limit=2)
     assert [a.ts for a in newest] == [T0 + timedelta(seconds=4), T0 + timedelta(seconds=3)]
     assert [a.ts for a in store.list_alerts(limit=2, offset=4)] == [T0]
@@ -142,4 +139,4 @@ def test_concurrent_writes(store):
         t.start()
     for t in threads:
         t.join()
-    assert store.count_alerts(T0, T0 + timedelta(days=1)) == 200
+    assert len(store.query_alerts(T0, T0 + timedelta(days=1))) == 200

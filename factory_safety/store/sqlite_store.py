@@ -173,14 +173,6 @@ class SqliteEventStore:
             params += (AlertType(type).value,)
         return [_row_to_alert(r) for r in self._read(sql + " ORDER BY ts, id", params)]
 
-    def count_alerts(self, start: datetime, end: datetime, type: AlertType | None = None) -> int:
-        sql = "SELECT COUNT(*) FROM alerts WHERE ts >= ? AND ts < ?"
-        params: tuple = (_ts(start), _ts(end))
-        if type is not None:
-            sql += " AND type = ?"
-            params += (AlertType(type).value,)
-        return int(self._read(sql, params)[0][0])
-
     def list_alerts(self, limit: int = 100, offset: int = 0) -> list[SafetyAlert]:
         """Newest first."""
         rows = self._read(

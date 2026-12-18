@@ -60,11 +60,11 @@ def test_dedupe_uses_store_across_restarts():
     assert len(store.query_attendance(DAY)) == 1
 
 
-def test_camera_override_and_list_late():
+def test_camera_override():
     _, svc = make()
     svc.on_identified("E3", "c", 0.7, at(9, 45), camera_id="gate")
     svc.on_identified("E1", "a", 0.7, at(8, 50))
     svc.on_identified("E2", "b", 0.7, at(9, 10))
-    late = svc.list_late(DAY)
+    late = sorted((r for r in svc.store.query_attendance(DAY) if r.is_late), key=lambda r: r.ts)
     assert [r.employee_id for r in late] == ["E2", "E3"]
     assert late[1].camera_id == "gate"
