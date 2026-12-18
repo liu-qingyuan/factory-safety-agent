@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# Secrets
+.env
+
+# Large / generated files: never commit
+*.pt
+*.onnx
+*.mp4
+*.avi
+*.zip
+datasets/
+runs/
+data/videos/
+data/faces/
+data/*.db
+outputs/

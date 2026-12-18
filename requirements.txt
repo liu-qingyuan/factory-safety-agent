@@ -1,0 +1,19 @@
+# Planned dependencies. Not yet installed and tested together as one set.
+# For CPU-only machines install torch first from the CPU index to keep it small:
+#   pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
+ultralytics>=8.3
+supervision>=0.25
+opencv-python-headless>=4.9
+numpy
+pydantic>=2
+python-dotenv
+fastapi
+uvicorn
+gradio>=4
+openai>=1.40
+langgraph
+langchain-core
+insightface
+onnxruntime
+pytest
+httpx
