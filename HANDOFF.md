@@ -53,6 +53,5 @@ Agent 工具（全部只读）：`query_alerts`、`count_alerts`、`query_attend
 
 ## 5. 待定问题 Open questions
 
-- **示例视频授权**：见第 4 节第 2 项，目前只有幻灯片视频，跟踪和持续时间规则展示效果差。
 - **许可**：Ultralytics 是 AGPL-3.0，仓库是 MIT，README 已注明。作品集问题不大，若对外提供服务需再评估。
 - **面试口径**：可以说「自己做过一个这样的 demo」，不要说成落地过的商用项目。
