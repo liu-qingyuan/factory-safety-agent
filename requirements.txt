@@ -1,12 +1,13 @@
-# Planned dependencies. Not yet installed and tested together as one set.
+# Verified together on Python 3.13 / Linux CPU (see HANDOFF.md section 3).
 # For CPU-only machines install torch first from the CPU index to keep it small:
 #   pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
+# (if that host is blocked, plain PyPI torch works but pulls CUDA wheels, ~6.7 GB venv)
 ultralytics>=8.3
-supervision>=0.25
 lap>=0.5.12
 opencv-python-headless>=4.9
 numpy
 pydantic>=2
+pydantic-settings>=2
 python-dotenv
 fastapi
 uvicorn
