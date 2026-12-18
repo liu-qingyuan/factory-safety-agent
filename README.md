@@ -1,6 +1,17 @@
 # Factory Safety Agent
 
-工厂安全监管 + 人员考勤 + 环境监测的 LLM 应用 demo，全部可在 CPU 上运行。视觉流水线用 YOLO11 + ByteTrack 检测未戴安全帽、未穿反光衣、闯入危险区域，报警截图交给视觉大模型（DeepSeek `deepseek-flash`）复核误报并写一句描述；InsightFace 做人脸考勤，模拟传感器做环境阈值报警；所有事件写入 SQLite，LangGraph Agent 通过 Function Calling 查询报警 / 考勤 / 传感器、检索安全规程（BM25 RAG）并生成安全日报。提供 CLI、FastAPI 和 Gradio 三种入口。
+## 项目简介
+
+一个工厂安全监管的 AI 应用 demo，把视觉检测和大模型串成一条完整、可运行的链路，全部在 CPU 上运行。
+
+- **安全监管**：YOLO11（在 Construction-PPE 上微调）+ ByteTrack 跟踪，检测未戴安全帽、未穿反光衣、闯入危险区域；同一人违规持续 1.5 秒才报警，30 秒内不重复报。
+- **大模型复核**：报警截图交给视觉大模型（DeepSeek `deepseek-flash`）二次确认，过滤误报并自动写一句事件描述。
+- **智能问答**：LangGraph Agent 通过 Function Calling 查询报警、考勤、传感器数据，用 BM25 RAG 检索安全规程并引用条款，可回答“今天谁迟到了”“下午有几次没戴安全帽”“闯入危险区域怎么处理”，并生成安全日报。
+- **人脸考勤**：InsightFace 识别员工并记录打卡、判断迟到。
+- **环境监测**：模拟温度、粉尘、一氧化碳传感器，超阈值报警。
+- **入口**：命令行、FastAPI 接口、Gradio 网页（视频检测 / 报警列表 / 安全助手）。
+
+实测（样例视频前 300 帧，CPU 约 3 fps）：检测模型 val mAP50 0.72；四类报警均能触发，视觉大模型复核 18 条报警、驳回 9 条误报。
 
 A CPU-only portfolio demo: PPE / danger-zone detection, VLM re-check of alert snapshots, face attendance, simulated sensors, and a tool-calling agent over the event store.
 

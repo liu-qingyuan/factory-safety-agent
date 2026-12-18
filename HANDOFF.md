@@ -48,9 +48,8 @@ Agent 工具（全部只读）：`query_alerts`、`count_alerts`、`query_attend
 已完成：第 2 节所有模块（core / ingest / perception / rules / store / llm / pipeline / app）、三个脚本、安全规程语料、150 个测试、README 和截图。
 
 待做，按优先级：
-1. **真实演示视频**：找一段公开授权、有工人且部分没戴安全帽的工地/工厂视频（Pexels、Pixabay 等，确认授权），放 `data/videos/`，不提交；按画面调 `DANGER_ZONE`。
-2. **演示 GIF**：录 Gradio 三个 tab 的操作，放 `docs/images/` 并在 README 引用。
-3. **可选 Dockerfile**（CPU 镜像，注意 torch 体积）。
+1. **演示 GIF**（可选）：录 Gradio 三个 tab 的操作，放 `docs/images/` 并在 README 引用。
+2. **可选 Dockerfile**（CPU 镜像，注意 torch 体积）。
 
 ## 5. 待定问题 Open questions
 
