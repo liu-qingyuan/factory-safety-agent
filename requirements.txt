@@ -3,6 +3,7 @@
 #   pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
 ultralytics>=8.3
 supervision>=0.25
+lap>=0.5.12
 opencv-python-headless>=4.9
 numpy
 pydantic>=2

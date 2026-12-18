@@ -1,6 +1,7 @@
 """Event model: the contract every module talks through (HANDOFF 2.2).
 
 Images are never part of these models; pipeline code passes them alongside as np.ndarray.
+All datetimes are naive local time (attendance lateness and "today" queries depend on it).
 """
 
 from __future__ import annotations
