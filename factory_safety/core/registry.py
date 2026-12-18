@@ -104,13 +104,13 @@ def build_vlm_client(cfg: Settings) -> LLMClient:
 
 
 def build_vlm_reviewer(cfg: Settings, client: LLMClient | None = None) -> VlmReviewer:
-    """NoopReviewer when VLM_ENABLED is false or VLM_API_KEY is empty.
+    """NoopReviewer when VLM_ENABLED is false (an empty key is allowed: a proxy may inject auth).
 
     Otherwise LlmVlmReviewer(client); client defaults to build_vlm_client(cfg).
     """
     from factory_safety.llm.vlm_reviewer import LlmVlmReviewer, NoopReviewer
 
-    if not cfg.vlm_enabled or not cfg.vlm_api_key:
+    if not cfg.vlm_enabled:
         return NoopReviewer()
     return LlmVlmReviewer(client=client if client is not None else build_vlm_client(cfg))
 
